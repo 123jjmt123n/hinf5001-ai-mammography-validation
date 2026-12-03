@@ -43,7 +43,7 @@ save(f,'fig3_reader_with_without_AI.png','Our reanalysis of public data (Ramli H
 p=pd.read_csv(OUT/'02_simulation.csv'); p=p[p.delta==.10]; f,a=new()
 for n,c in zip((4,8,12,16),('#9CC3E8','#5F9AD3','#2F6FB5','#173F6B')):
     q=p[p.readers==n]; a.plot(q.cancers,q.power_no_diff*100,color=c,lw=2.5,marker='o',ms=8,mec=BG,label=f'{n} readers')
-    a.text(408,q.power_no_diff.iloc[-1]*100+{16:3.5,12:-1.5,8:-2}.get(n,0),f'{n} readers',va='center',fontsize=15)
+    a.text(408,q.power_no_diff.iloc[-1]*100+{16:4,12:-3.5,8:-4}.get(n,0),f'{n} readers',va='center',fontsize=15)
 a.axhline(80,color=MUT,lw=1,ls=(0,(4,3))); a.text(408,75,'80% power',fontsize=12.5,color=MUT); a.set_xlim(65,470); a.set_ylim(0,106); a.set_xticks([75,139,200,300,400]); a.set_yticks([0,20,40,60,80,100],['0%','20%','40%','60%','80%','100%']); a.grid(axis='y',color=GR,lw=.8)
 a.set_xlabel('Cancer cases'); a.set_ylabel('Power')
 f.subplots_adjust(left=.11,right=.98,top=.97,bottom=.27)
