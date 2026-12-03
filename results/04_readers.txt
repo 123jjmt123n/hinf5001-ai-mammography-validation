@@ -1,0 +1,84 @@
+A: breasts 434 cancers 76 inferred patients (no ID in file) 219
+kappa BI-RADS WO(row reader) vs With(col reader): {'AA': 0.32, 'AB': 0.84, 'AC': 0.47, 'AD': 0.21, 'BA': 0.4, 'BB': 0.37, 'BC': 0.37, 'BD': 0.18, 'CA': 0.39, 'CB': 0.43, 'CC': 0.51, 'CD': 0.24, 'DA': 0.13, 'DB': 0.16, 'DC': 0.1, 'DD': 0.26}
+All 4, labels as published: cancers 76 non 358
+   sens without: 0.572 [0.473,0.675]
+   sens with: 0.622 [0.520,0.722]
+   sens DIFF: 0.049 [0.000,0.097]
+   FP without: 0.108 [0.082,0.136]
+   FP with: 0.100 [0.077,0.126]
+   FP DIFF: -0.008 [-0.024,0.010]
+PRIMARY readers C+D: cancers 76 non 358
+   sens without: 0.520 [0.407,0.630]
+   sens with: 0.599 [0.485,0.712]
+   sens DIFF: 0.079 [-0.000,0.162]
+   FP without: 0.084 [0.058,0.113]
+   FP with: 0.060 [0.037,0.085]
+   FP DIFF: -0.024 [-0.050,0.003]
+reader A: cancers 76 non 358
+   sens without: 0.645 [0.526,0.761]
+   sens with: 0.697 [0.592,0.800]
+   sens DIFF: 0.053 [-0.038,0.152]
+   FP without: 0.129 [0.092,0.168]
+   FP with: 0.160 [0.122,0.199]
+   FP DIFF: 0.031 [-0.009,0.072]
+reader B: cancers 76 non 358
+   sens without: 0.605 [0.488,0.729]
+   sens with: 0.592 [0.478,0.721]
+   sens DIFF: -0.013 [-0.098,0.077]
+   FP without: 0.135 [0.098,0.174]
+   FP with: 0.121 [0.085,0.159]
+   FP DIFF: -0.014 [-0.060,0.031]
+reader C: cancers 76 non 358
+   sens without: 0.539 [0.425,0.662]
+   sens with: 0.618 [0.500,0.732]
+   sens DIFF: 0.079 [-0.012,0.173]
+   FP without: 0.087 [0.057,0.124]
+   FP with: 0.045 [0.025,0.070]
+   FP DIFF: -0.042 [-0.072,-0.014]
+reader D: cancers 76 non 358
+   sens without: 0.500 [0.375,0.618]
+   sens with: 0.579 [0.457,0.701]
+   sens DIFF: 0.079 [-0.031,0.194]
+   FP without: 0.081 [0.052,0.111]
+   FP with: 0.075 [0.047,0.107]
+   FP DIFF: -0.006 [-0.036,0.026]
+What-if A/B swapped in With session: cancers 76 non 358
+   sens without: 0.572 [0.470,0.670]
+   sens with: 0.622 [0.523,0.720]
+   sens DIFF: 0.049 [0.003,0.098]
+   FP without: 0.108 [0.085,0.134]
+   FP with: 0.100 [0.079,0.125]
+   FP DIFF: -0.008 [-0.025,0.009]
+C+D dense: cancers 53 non 235
+   sens without: 0.481 [0.345,0.618]
+   sens with: 0.566 [0.434,0.702]
+   sens DIFF: 0.085 [-0.022,0.202]
+   FP without: 0.100 [0.064,0.141]
+   FP with: 0.073 [0.044,0.107]
+   FP DIFF: -0.028 [-0.067,0.008]
+C+D non-dense: cancers 23 non 123
+   sens without: 0.609 [0.420,0.796]
+   sens with: 0.674 [0.475,0.846]
+   sens DIFF: 0.065 [-0.028,0.160]
+   FP without: 0.053 [0.020,0.091]
+   FP with: 0.037 [0.012,0.066]
+   FP DIFF: -0.016 [-0.049,0.015]
+B: VIPER (455-day truth) rows 20382
+duplicate reads 0
+score check recall vs score>100 agree 1.0
+challengeHighP readers 20 cancer cases 108 non 131 prev 0.45 | sens FFDM 0.755 SFM 0.787 | recall of non-cancer FFDM 0.640 SFM 0.639 | FFDM reader sens range 0.46-1.00, FP range 0.28-1.00
+challengeMedP readers 20 cancer cases 114 non 325 prev 0.26 | sens FFDM 0.709 SFM 0.749 | recall of non-cancer FFDM 0.586 SFM 0.586 | FFDM reader sens range 0.33-0.90, FP range 0.35-0.86
+screeningHighP readers 20 cancer cases 109 non 130 prev 0.46 | sens FFDM 0.751 SFM 0.773 | recall of non-cancer FFDM 0.466 SFM 0.450 | FFDM reader sens range 0.46-0.96, FP range 0.20-0.84
+screeningLowP readers 20 cancer cases 72 non 347 prev 0.11 | sens FFDM 0.680 SFM 0.689 | recall of non-cancer FFDM 0.388 SFM 0.405 | FFDM reader sens range 0.47-0.88, FP range 0.15-0.70
+screeningMedP readers 20 cancer cases 115 non 320 prev 0.27 | sens FFDM 0.719 SFM 0.733 | recall of non-cancer FFDM 0.405 SFM 0.427 | FFDM reader sens range 0.47-1.00, FP range 0.18-0.87
+AUC challengeHighP {'FFDM': 0.635, 'SFM': 0.681}
+AUC challengeMedP {'FFDM': 0.654, 'SFM': 0.678}
+AUC screeningHighP {'FFDM': 0.714, 'SFM': 0.738}
+AUC screeningLowP {'FFDM': 0.702, 'SFM': 0.727}
+AUC screeningMedP {'FFDM': 0.724, 'SFM': 0.73}
+            study  same_reader_diff_mod  diff_reader_same_mod  diff_reader_diff_mod
+0  challengeHighP                 0.259                 0.197                 0.131
+1   challengeMedP                 0.294                 0.347                 0.248
+2  screeningHighP                 0.313                 0.331                 0.189
+3   screeningLowP                 0.396                 0.386                 0.296
+4   screeningMedP                 0.324                 0.313                 0.205

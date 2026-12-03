@@ -1,0 +1,33 @@
+rows 3568 patients 1566
+dup keys 0
+overlap mass 0 calc 0
+mass train & calc test 13 | calc train & mass test 18
+overlap patients 31 | rows of these in test 60
+pathology  BENIGN  BENIGN_WITHOUT_CALLBACK  MALIGNANT   All
+dens                                                       
+dense         705                      270        682  1657
+non-dense     724                      412        773  1909
+unknown         0                        0          2     2
+All          1429                      682       1457  3568
+rows malignant % by density {'dense': 0.412, 'non-dense': 0.405, 'unknown': 1.0}
+patients with any malignant 752 rows/patient median 2.0 max 24 patients in >1 density group 1
+breasts 1708 with inconsistent density group 0
+y            0    1   All
+D                        
+dense      464  361   825
+non-dense  483  399   882
+unknown      0    1     1
+All        947  761  1708
+missing within own lesion type mass_shape 4 / 1696
+missing within own lesion type mass_margins 60 / 1696
+missing within own lesion type calc_type 24 / 1872
+missing within own lesion type calc_distribution 439 / 1872
+BI-RADS assessment (original annotators) x pathology
+pathology   BENIGN  BENIGN_WITHOUT_CALLBACK  MALIGNANT
+assessment                                            
+0              179                        0         59
+1                0                        0          3
+2               49                      593          2
+3              303                       72        102
+4              887                       15        731
+5               11                        2        560

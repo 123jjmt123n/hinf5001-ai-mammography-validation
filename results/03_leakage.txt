@@ -1,0 +1,10 @@
+                         mean      sd  shared
+model         split                          
+logistic      patient  0.8399  0.0204  0.0000
+              row      0.8537  0.0132  0.7906
+random forest patient  0.8032  0.0213  0.0000
+              row      0.8761  0.0120  0.7906
+logistic: row-patient AUC diff mean 0.0138, 2.5-97.5 pct of runs -0.0318..0.0499
+random forest: row-patient AUC diff mean 0.0729, 2.5-97.5 pct of runs 0.0170..0.1046
+logistic: official split AUC 0.8054; 31 removed from train 0.8024; removed from test 0.8017
+random forest: official split AUC 0.7898; 31 removed from train 0.7943; removed from test 0.7876

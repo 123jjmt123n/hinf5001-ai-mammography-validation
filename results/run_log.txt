@@ -1,0 +1,188 @@
+rows 3568 patients 1566
+dup keys 0
+overlap mass 0 calc 0
+mass train & calc test 13 | calc train & mass test 18
+overlap patients 31 | rows of these in test 60
+pathology  BENIGN  BENIGN_WITHOUT_CALLBACK  MALIGNANT   All
+dens                                                       
+dense         705                      270        682  1657
+non-dense     724                      412        773  1909
+unknown         0                        0          2     2
+All          1429                      682       1457  3568
+rows malignant % by density {'dense': 0.412, 'non-dense': 0.405, 'unknown': 1.0}
+patients with any malignant 752 rows/patient median 2.0 max 24 patients in >1 density group 1
+breasts 1708 with inconsistent density group 0
+y            0    1   All
+D                        
+dense      464  361   825
+non-dense  483  399   882
+unknown      0    1     1
+All        947  761  1708
+missing within own lesion type mass_shape 4 / 1696
+missing within own lesion type mass_margins 60 / 1696
+missing within own lesion type calc_type 24 / 1872
+missing within own lesion type calc_distribution 439 / 1872
+BI-RADS assessment (original annotators) x pathology
+pathology   BENIGN  BENIGN_WITHOUT_CALLBACK  MALIGNANT
+assessment                                            
+0              179                        0         59
+1                0                        0          3
+2               49                      593          2
+3              303                       72        102
+4              887                       15        731
+5               11                        2        560
+                         mean      sd  shared
+model         split                          
+logistic      patient  0.8399  0.0204  0.0000
+              row      0.8537  0.0132  0.7906
+random forest patient  0.8032  0.0213  0.0000
+              row      0.8761  0.0120  0.7906
+logistic: row-patient AUC diff mean 0.0138, 2.5-97.5 pct of runs -0.0318..0.0499
+random forest: row-patient AUC diff mean 0.0729, 2.5-97.5 pct of runs 0.0170..0.1046
+logistic: official split AUC 0.8054; 31 removed from train 0.8024; removed from test 0.8017
+random forest: official split AUC 0.7898; 31 removed from train 0.7943; removed from test 0.7876
+A: breasts 434 cancers 76 inferred patients (no ID in file) 219
+kappa BI-RADS WO(row reader) vs With(col reader): {'AA': 0.32, 'AB': 0.84, 'AC': 0.47, 'AD': 0.21, 'BA': 0.4, 'BB': 0.37, 'BC': 0.37, 'BD': 0.18, 'CA': 0.39, 'CB': 0.43, 'CC': 0.51, 'CD': 0.24, 'DA': 0.13, 'DB': 0.16, 'DC': 0.1, 'DD': 0.26}
+All 4, labels as published: cancers 76 non 358
+   sens without: 0.572 [0.473,0.675]
+   sens with: 0.622 [0.520,0.722]
+   sens DIFF: 0.049 [0.000,0.097]
+   FP without: 0.108 [0.082,0.136]
+   FP with: 0.100 [0.077,0.126]
+   FP DIFF: -0.008 [-0.024,0.010]
+PRIMARY readers C+D: cancers 76 non 358
+   sens without: 0.520 [0.407,0.630]
+   sens with: 0.599 [0.485,0.712]
+   sens DIFF: 0.079 [-0.000,0.162]
+   FP without: 0.084 [0.058,0.113]
+   FP with: 0.060 [0.037,0.085]
+   FP DIFF: -0.024 [-0.050,0.003]
+reader A: cancers 76 non 358
+   sens without: 0.645 [0.526,0.761]
+   sens with: 0.697 [0.592,0.800]
+   sens DIFF: 0.053 [-0.038,0.152]
+   FP without: 0.129 [0.092,0.168]
+   FP with: 0.160 [0.122,0.199]
+   FP DIFF: 0.031 [-0.009,0.072]
+reader B: cancers 76 non 358
+   sens without: 0.605 [0.488,0.729]
+   sens with: 0.592 [0.478,0.721]
+   sens DIFF: -0.013 [-0.098,0.077]
+   FP without: 0.135 [0.098,0.174]
+   FP with: 0.121 [0.085,0.159]
+   FP DIFF: -0.014 [-0.060,0.031]
+reader C: cancers 76 non 358
+   sens without: 0.539 [0.425,0.662]
+   sens with: 0.618 [0.500,0.732]
+   sens DIFF: 0.079 [-0.012,0.173]
+   FP without: 0.087 [0.057,0.124]
+   FP with: 0.045 [0.025,0.070]
+   FP DIFF: -0.042 [-0.072,-0.014]
+reader D: cancers 76 non 358
+   sens without: 0.500 [0.375,0.618]
+   sens with: 0.579 [0.457,0.701]
+   sens DIFF: 0.079 [-0.031,0.194]
+   FP without: 0.081 [0.052,0.111]
+   FP with: 0.075 [0.047,0.107]
+   FP DIFF: -0.006 [-0.036,0.026]
+What-if A/B swapped in With session: cancers 76 non 358
+   sens without: 0.572 [0.470,0.670]
+   sens with: 0.622 [0.523,0.720]
+   sens DIFF: 0.049 [0.003,0.098]
+   FP without: 0.108 [0.085,0.134]
+   FP with: 0.100 [0.079,0.125]
+   FP DIFF: -0.008 [-0.025,0.009]
+C+D dense: cancers 53 non 235
+   sens without: 0.481 [0.345,0.618]
+   sens with: 0.566 [0.434,0.702]
+   sens DIFF: 0.085 [-0.022,0.202]
+   FP without: 0.100 [0.064,0.141]
+   FP with: 0.073 [0.044,0.107]
+   FP DIFF: -0.028 [-0.067,0.008]
+C+D non-dense: cancers 23 non 123
+   sens without: 0.609 [0.420,0.796]
+   sens with: 0.674 [0.475,0.846]
+   sens DIFF: 0.065 [-0.028,0.160]
+   FP without: 0.053 [0.020,0.091]
+   FP with: 0.037 [0.012,0.066]
+   FP DIFF: -0.016 [-0.049,0.015]
+B: VIPER (455-day truth) rows 20382
+duplicate reads 0
+score check recall vs score>100 agree 1.0
+challengeHighP readers 20 cancer cases 108 non 131 prev 0.45 | sens FFDM 0.755 SFM 0.787 | recall of non-cancer FFDM 0.640 SFM 0.639 | FFDM reader sens range 0.46-1.00, FP range 0.28-1.00
+challengeMedP readers 20 cancer cases 114 non 325 prev 0.26 | sens FFDM 0.709 SFM 0.749 | recall of non-cancer FFDM 0.586 SFM 0.586 | FFDM reader sens range 0.33-0.90, FP range 0.35-0.86
+screeningHighP readers 20 cancer cases 109 non 130 prev 0.46 | sens FFDM 0.751 SFM 0.773 | recall of non-cancer FFDM 0.466 SFM 0.450 | FFDM reader sens range 0.46-0.96, FP range 0.20-0.84
+screeningLowP readers 20 cancer cases 72 non 347 prev 0.11 | sens FFDM 0.680 SFM 0.689 | recall of non-cancer FFDM 0.388 SFM 0.405 | FFDM reader sens range 0.47-0.88, FP range 0.15-0.70
+screeningMedP readers 20 cancer cases 115 non 320 prev 0.27 | sens FFDM 0.719 SFM 0.733 | recall of non-cancer FFDM 0.405 SFM 0.427 | FFDM reader sens range 0.47-1.00, FP range 0.18-0.87
+AUC challengeHighP {'FFDM': 0.635, 'SFM': 0.681}
+AUC challengeMedP {'FFDM': 0.654, 'SFM': 0.678}
+AUC screeningHighP {'FFDM': 0.714, 'SFM': 0.738}
+AUC screeningLowP {'FFDM': 0.702, 'SFM': 0.727}
+AUC screeningMedP {'FFDM': 0.724, 'SFM': 0.73}
+            study  same_reader_diff_mod  diff_reader_same_mod  diff_reader_diff_mod
+0  challengeHighP                 0.259                 0.197                 0.131
+1   challengeMedP                 0.294                 0.347                 0.248
+2  screeningHighP                 0.313                 0.331                 0.189
+3   screeningLowP                 0.396                 0.386                 0.296
+4   screeningMedP                 0.324                 0.313                 0.205
+pooled AUC challengeHighP {'FFDM': 0.633, 'SFM': 0.68} prev 0.453 SFM-FFDM 0.047
+pooled AUC challengeMedP {'FFDM': 0.652, 'SFM': 0.676} prev 0.260 SFM-FFDM 0.024
+pooled AUC screeningHighP {'FFDM': 0.713, 'SFM': 0.738} prev 0.456 SFM-FFDM 0.025
+pooled AUC screeningLowP {'FFDM': 0.701, 'SFM': 0.729} prev 0.106 SFM-FFDM 0.028
+pooled AUC screeningMedP {'FFDM': 0.724, 'SFM': 0.729} prev 0.265 SFM-FFDM 0.005
+phi [0.317 0.315 0.214] latent r1-3 0.512 0.509 0.362
+    delta  readers  cancers  power_no_diff  power_AI_plus5pts  type1_at_margin  mean_halfwidth
+0    0.05        4       75          0.129              0.418            0.022           0.124
+1    0.05        4      139          0.162              0.504            0.035           0.109
+2    0.05        4      200          0.193              0.526            0.021           0.102
+3    0.05        4      300          0.192              0.572            0.031           0.102
+4    0.05        4      400          0.203              0.569            0.033           0.098
+5    0.05        8       75          0.279              0.738            0.016           0.079
+6    0.05        8      139          0.308              0.863            0.022           0.068
+7    0.05        8      200          0.373              0.893            0.025           0.064
+8    0.05        8      300          0.378              0.910            0.027           0.060
+9    0.05        8      400          0.414              0.942            0.022           0.058
+10   0.05       12       75          0.317              0.861            0.025           0.067
+11   0.05       12      139          0.379              0.962            0.023           0.057
+12   0.05       12      200          0.438              0.975            0.028           0.052
+13   0.05       12      300          0.527              0.993            0.016           0.049
+14   0.05       12      400          0.563              0.990            0.020           0.047
+15   0.05       16       75          0.358              0.928            0.036           0.062
+16   0.05       16      139          0.482              0.977            0.020           0.051
+17   0.05       16      200          0.538              0.993            0.031           0.047
+18   0.05       16      300          0.636              0.997            0.033           0.043
+19   0.05       16      400          0.675              0.999            0.024           0.041
+20   0.10        4       75          0.379              0.714            0.022           0.123
+21   0.10        4      139          0.459              0.786            0.029           0.108
+22   0.10        4      200          0.484              0.825            0.031           0.103
+23   0.10        4      300          0.487              0.808            0.022           0.103
+24   0.10        4      400          0.509              0.869            0.024           0.100
+25   0.10        8       75          0.719              0.970            0.032           0.079
+26   0.10        8      139          0.822              0.995            0.031           0.067
+27   0.10        8      200          0.859              0.998            0.029           0.064
+28   0.10        8      300          0.882              1.000            0.023           0.061
+29   0.10        8      400          0.902              1.000            0.024           0.058
+30   0.10       12       75          0.837              0.997            0.023           0.067
+31   0.10       12      139          0.919              1.000            0.025           0.056
+32   0.10       12      200          0.952              1.000            0.020           0.052
+33   0.10       12      300          0.972              1.000            0.029           0.049
+34   0.10       12      400          0.989              1.000            0.034           0.047
+35   0.10       16       75          0.889              1.000            0.021           0.062
+36   0.10       16      139          0.973              1.000            0.021           0.051
+37   0.10       16      200          0.988              1.000            0.030           0.047
+38   0.10       16      300          0.996              1.000            0.029           0.043
+39   0.10       16      400          0.997              1.000            0.032           0.041
+  reader session  tp  fp  fn   tn   sens   spec    ppv    npv
+0      A      WO  49  46  27  312  0.645  0.872  0.516  0.920
+1      A    With  53  57  23  299  0.697  0.840  0.482  0.929
+2      B      WO  46  48  30  308  0.605  0.865  0.489  0.911
+3      B    With  45  43  31  315  0.592  0.880  0.511  0.910
+4      C      WO  41  31  35  325  0.539  0.913  0.569  0.903
+5      C    With  47  16  29  342  0.618  0.955  0.746  0.922
+6      D      WO  38  29  38  329  0.500  0.919  0.567  0.896
+7      D    With  44  27  32  331  0.579  0.925  0.620  0.912
+== 01_audit
+== 03_leakage
+== 04_readers
+== 02_simulation
+== 05_check_paper
