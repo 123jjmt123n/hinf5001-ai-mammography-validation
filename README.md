@@ -16,10 +16,13 @@ python run_all.py
 | `04_readers.py` | Reanalysis of public radiologist reads (with/without AI; VIPER) |
 | `05_check_paper.py` | Check against published numbers |
 | `06_figures.py` | Figures |
+| `07_uci_mass.py` | UCI masses: feature models versus physicians' BI-RADS (no images) |
+| `08_uci_figure.py` | UCI figure |
 
 Full methods, results and data problems (Chinese): [REPORT.md](REPORT.md).
 
 ## Data (downloaded, not redistributed here)
 - CBIS-DDSM, TCIA, CC BY 3.0, doi:10.7937/K9/TCIA.2016.7O02S9CY
 - Ramli Hamid et al. 2025, PLOS ONE 20(5):e0322925; figshare doi:10.6084/m9.figshare.28529132, CC BY 4.0
+- UCI Mammographic Mass (dataset 161); Elter et al. 2007, doi:10.1118/1.2786864
 - VIPER, DIDSR/viperData; Gallas et al. 2019, doi:10.1117/1.JMI.6.1.015501

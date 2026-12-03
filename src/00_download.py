@@ -10,3 +10,10 @@ for p,u in F.items():
     o=DATA/p; o.parent.mkdir(parents=True,exist_ok=True)
     if not o.exists(): o.write_bytes(urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})).read())
     print(p,hashlib.sha256(o.read_bytes()).hexdigest()[:16])
+
+import io, zipfile
+o=DATA/'uci'/'mammographic_masses.data'; o.parent.mkdir(parents=True,exist_ok=True)
+if not o.exists():
+    z=urllib.request.urlopen(urllib.request.Request('https://archive.ics.uci.edu/static/public/161/mammographic+mass.zip',headers={'User-Agent':'Mozilla/5.0'})).read()
+    o.write_bytes(zipfile.ZipFile(io.BytesIO(z)).read('mammographic_masses.data'))
+print('uci',hashlib.sha256(o.read_bytes()).hexdigest()[:16])

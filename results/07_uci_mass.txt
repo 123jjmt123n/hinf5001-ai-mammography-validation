@@ -1,0 +1,23 @@
+rows 961 exact duplicate rows 272 | BI-RADS outside 1-5 or missing (excluded): 19
+analysed 942 malignant 432 benign 510
+
+AUC (10x repeated 10-fold CV; bootstrap 95% CI over masses)
+physician BI-RADS 0.819 [0.795 0.842]
+logistic 0.867 [0.845 0.891] | minus BI-RADS 0.049 [0.022 0.077]
+random forest 0.858 [0.835 0.882] | minus BI-RADS 0.039 [0.012 0.068]
+age only 0.747 [0.715 0.78 ] | minus BI-RADS -0.072 [-0.11  -0.033]
+logistic identical feature+outcome rows kept in one fold: 0.864
+random forest identical feature+outcome rows kept in one fold: 0.831
+logistic evaluated on distinct rows only 0.807 BI-RADS 0.78 n 670
+random forest evaluated on distinct rows only 0.774 BI-RADS 0.78 n 670
+
+Physician operating points
+BI-RADS>=3: sens 0.998 spec 0.025
+BI-RADS>=4: sens 0.984 spec 0.084
+BI-RADS>=5: sens 0.706 spec 0.922
+
+Model at a threshold set in TRAINING folds to match training BI-RADS sensitivity
+logistic vs BI-RADS>=4: model sens 0.978 spec 0.256 | diff sens -0.006 [-0.023  0.01 ] spec +0.172 [0.132 0.216]
+logistic vs BI-RADS>=5: model sens 0.703 spec 0.858 | diff sens -0.003 [-0.055  0.049] spec -0.064 [-0.094 -0.033]
+random forest vs BI-RADS>=4: model sens 0.981 spec 0.255 | diff sens -0.003 [-0.019  0.013] spec +0.171 [0.131 0.211]
+random forest vs BI-RADS>=5: model sens 0.721 spec 0.846 | diff sens +0.015 [-0.034  0.065] spec -0.075 [-0.105 -0.045]
